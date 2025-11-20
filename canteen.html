@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Canteen QR System — Student Manager & Scanner</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+  <!-- External libs (deferred) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lz-string@1.4.4/libs/lz-string.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Canteen QR System</h1>
+      <p class="small">Local-only app — runs from a single HTML file. Data stored in this browser.</p>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Main tabs">
+      <button class="tab active" data-tab="manage">Manage Students</button>
+      <button class="tab" data-tab="scanner">Scanner</button>
+      <button class="tab" data-tab="admin">Admin</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="card main-panel" id="mainPanel" aria-live="polite">
+      <!-- populated by JS -->
+    </section>
+
+    <aside class="card side-panel" aria-label="Quick info">
+      <div class="info-row">
+        <strong>Today</strong>
+        <span id="todayLabel"></span>
+      </div>
+      <hr/>
+      <div id="summary" class="summary"></div>
+      <hr/>
+      <div>
+        <h4>Recent claims</h4>
+        <div id="recentLog" class="recent-log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- hidden canvas for scanning -->
+  <canvas id="hiddenCanvas" class="visually-hidden" aria-hidden="true"></canvas>
+
+  <!-- small accessibility helper -->
+  <div id="ariaStatus" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
